@@ -24,6 +24,9 @@
 // upozorenje. Bez novog unosa posao nije gotov.
 
 window.VERZIJE = [
+  { datum: "2026-11-27", velika: false, nove: [], dorade: [
+    "Na strani \"O sajtu\" greške i predlozi za sajt idu razvojnom timu (undergrandradio@gmail.com), a ne Zboru.",
+  ] },
   { datum: "2026-11-27", velika: false, nove: [
     "Nova strana \"O sajtu\": zašto sajt postoji, kako radi Komšijski radar korak po korak, ko vodi sajt, šta je ova probna verzija i šta je potrebno da sajt postane stalan - server, održavanje i okvirni troškovi.",
   ], dorade: [
