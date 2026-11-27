@@ -20,14 +20,14 @@
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=340720ef">
 <link rel="stylesheet" href="css/styles.css?v=d346c77c">
 <script src="podesavanja.js?v=3276da44" defer></script>
-<script src="data/verzije.js?v=f0fe95c8" defer></script>
+<script src="data/verzije.js?v=f826b51a" defer></script>
 <script src="js/verzije.js?v=f16f2515" defer></script>
 <script src="vendor/leaflet/leaflet.js?v=5a640ff8" defer></script>
 <script src="data/granica.js?v=f2be40c7" defer></script>
 <script src="data/prijave.js?v=44daf9f6" defer></script>
-<script src="data/ustanove.js?v=4bca225e" defer></script>
+<script src="data/ustanove.js?v=d6f4c539" defer></script>
 <script src="js/radar-osnova.js?v=fc7d9c66" defer></script>
-<script src="js/radar.js?v=cebec244" defer></script>
+<script src="js/radar.js?v=d09ad68f" defer></script>
 <script src="js/app.js?v=737b6487" defer></script>
 </head>
 <body>
@@ -127,9 +127,14 @@
       <a class="veza-jaka" id="foto-preuzmi" href="#" download hidden>Preuzmi pripremljenu fotografiju</a>
       <button class="dugme dugme--obrub" type="button" id="foto-ocisti" hidden>Ukloni fotografiju</button>
 
+      <label for="radar-ime">Ime i prezime (nije obavezno)</label>
+      <input id="radar-ime" name="ime" type="text" maxlength="100" autocomplete="name" placeholder="npr. Petar Petrović">
+      <p class="sitno">Ne prikazuje se javno. Koristi se samo kad Zbor prosledi prijavu nadležnoj ustanovi -
+        prijava sa imenom kod ustanove ima veću težinu.</p>
+
       <label for="radar-eposta">Tvoja e-pošta (da ti mogu odgovoriti)</label>
       <input id="radar-eposta" name="eposta" type="email" required placeholder="ime@primer.rs">
-      <p class="sitno">Ne prikazuje se javno. Koristimo je za potvrdu i obaveštenja o prijavi.</p>
+      <p class="sitno">Ne prikazuje se javno i ne šalje se ustanovama. Koristimo je za potvrdu i obaveštenja o prijavi.</p>
 
       <p class="dijalog-status" id="radar-status" role="status"></p>
 

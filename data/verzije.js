@@ -24,6 +24,12 @@
 // upozorenje. Bez novog unosa posao nije gotov.
 
 window.VERZIJE = [
+  { datum: "2026-11-27", velika: false, nove: [
+    "Komšijski radar: moderator Zbora prosleđuje proverenu prijavu nadležnoj ustanovi (JKP, gradske uprave) jednim klikom u aplikaciji - poruka ide sa fotografijom, kopija ide Zboru, a prijava dobija status \"Prosleđeno nadležnima\" sa imenom ustanove.",
+    "U obrascu za prijavu je novo polje \"Ime i prezime\" (nije obavezno): ne prikazuje se javno i koristi se samo kad Zbor prosledi prijavu ustanovi.",
+  ], dorade: [
+    "E-pošta onoga ko prijavljuje i dalje nije javna i ne šalje se ustanovama - ustanove odgovaraju Zboru.",
+  ] },
   { datum: "2026-11-14", velika: false, nove: [], dorade: [
     "Kartice u „Aktuelno i akcije“ sada učitavaju malu kopiju fotografije (do 700 px), a uvećana slika ostaje velika - strana je na telefonu nekoliko puta lakša, a slika izgleda isto.",
   ] },

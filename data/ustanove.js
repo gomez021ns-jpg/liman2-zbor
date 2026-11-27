@@ -1,24 +1,30 @@
-// Ustanove kojima se iz Komšijskog radara šalju prijave komunalnih problema.
+// Ustanove kojima moderator Zbora prosleđuje prijave iz Komšijskog radara (od 27. 11. 2026).
 //
-// Prijava sa sajta ide e-poštom izabrane ustanove, a kopija ide Zboru (da prijava
-// uđe u radar i da se vidi šta je i kome poslato). Ako primalac jeste Zbor, kopije nema.
+// Komšija prijavu šalje na radar (servis u Zbor-radar/). Moderator je pregleda i u aplikaciji
+// klikne "Prosledi ustanovi": poruka ide izabranoj ustanovi sa ovog spiska, uz fotografiju i
+// (ako ga je komšija upisao) ime prijavioca; e-pošta komšije se ustanovi ne šalje.
 //
-// `vrste` služi samo za PREDLOG: kad komšija izabere vrstu problema, sajt sam predloži
-// nadležnu ustanovu (prva u nizu), a komšija može da izabere drugu. Spisak vrsta je u
-// radar-osnova.js (`VRSTE`): rasveta, smece, parking, zelenilo, ulice, vodovod, kanalizacija,
-// grejanje, komunalno, prevoz, buka, zivotinje, razno.
+// `kopija: true` = ta adresa se NE bira kao primalac, nego dobija KOPIJU svake prosleđene
+// prijave; prva takva adresa je i adresa za odgovor (ustanova odgovara Zboru). Kad Mesna
+// zajednica dobije adresu, doda se ovde kao nova stavka sa `kopija: true`.
+//
+// `vrste` služi samo za PREDLOG u aplikaciji: za vrstu problema predlaže se prva ustanova koja
+// je ima, a moderator može da izabere bilo koju. Spisak vrsta je u js/radar-osnova.js (`VRSTE`):
+// rasveta, smece, parking, zelenilo, ulice, vodovod, kanalizacija, grejanje, komunalno, prevoz,
+// buka, zivotinje, razno.
 //
 // Adrese su sa zvaničnih sajtova, proverene 8. 11. 2026:
 //   novisad.rs - gradske uprave (strane uprava i "Važni telefoni"), cistocans.co.rs,
 //   vikns.rs, nstoplana.rs, parkingns.rs.
-// Kad se adresa promeni, menja se SAMO ovde - obrazac u radar.html i radar.js čitaju spisak.
+// Kad se adresa promeni, menja se SAMO ovde - servis čita ovaj fajl pri svakom prosleđivanju.
 window.USTANOVE = [
   {
     id: "zbor",
     naziv: "Zbor građana MZ Boško Buha",
     email: "zbormzboskobuha@gmail.com",
-    vrste: ["razno"],
-    opis: "Prijava ide Zboru - on je prosleđuje nadležnima i prati odgovor."
+    kopija: true,
+    vrste: [],
+    opis: "Dobija kopiju svake prosleđene prijave; ustanove odgovaraju na ovu adresu."
   },
   {
     id: "inspekcija",
@@ -87,7 +93,7 @@ window.USTANOVE = [
     id: "grad",
     naziv: "Grad Novi Sad - Gradska kuća",
     email: "gradns@novisad.rs",
-    vrste: [],
+    vrste: ["razno"],
     opis: "Opšti kontakt Grada: Trg slobode 1, pisarnica i otvorena kancelarija."
   },
   {

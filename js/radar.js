@@ -731,6 +731,7 @@
         return fetch('/api/reports', {
           method: 'POST', headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({vrsta:podaci.vrsta, opis:podaci.opis, eposta:podaci.eposta,
+            ime:((document.getElementById('radar-ime') || {}).value || '').trim(),
             lat:tacka[0], lon:tacka[1], adresa:(document.getElementById('radar-adresa').value || '').trim(),
             fotografija:fotografija})
         }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'Slanje nije uspelo'); return d; }); });
