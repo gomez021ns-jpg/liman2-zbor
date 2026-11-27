@@ -20,15 +20,15 @@
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=340720ef">
 <link rel="stylesheet" href="css/styles.css?v=d346c77c">
 <script src="podesavanja.js?v=3276da44" defer></script>
-<script src="data/verzije.js?v=f826b51a" defer></script>
+<script src="data/verzije.js?v=1a0566f4" defer></script>
 <script src="js/verzije.js?v=f16f2515" defer></script>
 <script src="vendor/leaflet/leaflet.js?v=5a640ff8" defer></script>
 <script src="data/granica.js?v=f2be40c7" defer></script>
 <script src="data/prijave.js?v=44daf9f6" defer></script>
 <script src="data/ustanove.js?v=d6f4c539" defer></script>
 <script src="data/vesti.js?v=9f38f52c" defer></script>
-<script src="js/radar-osnova.js?v=fc7d9c66" defer></script>
-<script src="js/radar.js?v=d09ad68f" defer></script>
+<script src="js/radar-osnova.js?v=81d9e6a8" defer></script>
+<script src="js/radar.js?v=9fb1ee18" defer></script>
 <script src="js/app.js?v=737b6487" defer></script>
 <script src="js/hero-mozaik.js?v=4b80f90e" defer></script>
 <script src="js/bista-scroll.js?v=ce60692e" defer></script>
@@ -66,7 +66,7 @@
       <h2 class="hero-naslov">Naš kraj.<br>Naša stvar.</h2>
       <p class="hero-uvod">Informacije, akcije i komšijske inicijative za Liman 2, na jednom mestu.</p>
       <div class="dugmad">
-        <a class="dugme dugme--bela" href="#prijavi">Prijavi problem</a>
+        <a class="dugme dugme--bela" href="radar.html#prijavi">Prijavi problem</a>
         <a class="dugme dugme--obrub" href="zbor.html">Upoznaj zbor</a>
       </div>
     </div>
@@ -89,84 +89,29 @@
 
 </section>
 
-<section class="sekcija sekcija--tesna radar-naslovna" id="prijavi"><span id="radar"></span>
+<section class="sekcija sekcija--tesna radar-naslovna" id="radar">
   <p class="natpis">KOMŠIJSKI RADAR</p>
   <h2 class="naslov-2">Zajedno rešavamo probleme u kraju</h2>
   <p class="uvod">Vidi prijave komšija ili prijavi problem u tri koraka.</p>
-  <ol class="radar-koraci"><li><b>1. Označi mesto</b><span>Dodirni ili klikni na mapu.</span></li><li><b>2. Opiši problem</b><span>Izaberi vrstu i ukratko opiši šta nije u redu.</span></li><li><b>3. Pošalji prijavu</b><span>Zbor prima prijavu, pregleda je i obaveštava te o promenama.</span></li></ol>
-  <p class="radar-pregled-veza"><a href="#radar-lista-sekcija">Pogledaj postojeće prijave ↓</a> · <a href="radar.html">Otvori Radar na posebnoj stranici →</a></p>
+  <ol class="radar-koraci"><li><b>1. Označi mesto</b><span>Na mapi radara dodirni ili klikni gde je problem.</span></li><li><b>2. Opiši problem</b><span>Izaberi vrstu i ukratko opiši šta nije u redu.</span></li><li><b>3. Pošalji prijavu</b><span>Zbor prima prijavu, pregleda je, prosleđuje nadležnima i obaveštava te o promenama.</span></li></ol>
 
-  <div class="prijava-mreza">
-    <div class="prijava-mreza-mapa">
-      <div class="mapa mapa--radar" id="radar-mapa" data-radar="pun"
-           aria-label="Mapa prijava komunalnih problema na Limanu 2 - klikni da izabereš tačku svoje prijave"></div>
-      <div id="radar-blizu" class="radar-blizu" hidden></div>
-      <p class="odabir-koordinate" id="odabir-koordinate">Tačka nije izabrana - klikni na mapu.</p>
-      <button class="dugme dugme--obrub" type="button" id="moja-lokacija">Koristi moju lokaciju</button>
-      <p class="sitno">Proveri označeno mesto: lokacija uređaja može biti neprecizna. Tačku možeš pomeriti na mapi.</p>
-      <p class="sitno">Mapa i podaci: &copy; OpenStreetMap saradnici (ODbL). Granica mesne zajednice je iz
-        OpenStreetMap-a. Za prikaz mape potrebna je veza sa internetom; ako se pločice ne učitaju, sajt
-        koristi rezervni izvor.</p>
-    </div>
-
-    <form class="dijalog-forma forma-radar" id="forma-radar" novalidate>
-      <p id="radar-api-status" role="status"></p>
-      <label for="radar-vrsta">Vrsta problema</label>
-      <select id="radar-vrsta" name="vrsta" required>
-        <option value="">Izaberi vrstu</option>
-      </select>
-
-<label for="radar-adresa">Ulica ili obližnje mesto (nije obavezno)</label>
-      <input id="radar-adresa" name="adresa" maxlength="200" placeholder="npr. kod škole Jovan Popović">
-      <label for="radar-opis">Šta se dešava? (do 500 znakova)</label>
-      <textarea id="radar-opis" name="opis" rows="5" maxlength="500" required placeholder="Kratko opiši problem i od kada traje."></textarea>
-      <p class="brojac" id="opis-broj">0 / 500</p>
-
-      <label for="radar-foto">Fotografija (nije obavezna)</label>
-      <input id="radar-foto" name="fotografija" type="file" accept="image/*">
-      <p class="sitno">Fotografija ostaje dostupna samo ovlašćenim članovima Zbora. Podaci o lokaciji i uređaju se uklanjaju.</p>
-      <img class="foto-pregled" id="foto-pregled" alt="Pregled pripremljene fotografije" hidden>
-      <a class="veza-jaka" id="foto-preuzmi" href="#" download hidden>Preuzmi pripremljenu fotografiju</a>
-      <button class="dugme dugme--obrub" type="button" id="foto-ocisti" hidden>Ukloni fotografiju</button>
-
-      <label for="radar-eposta">Tvoja e-pošta (da ti mogu odgovoriti)</label>
-      <input id="radar-eposta" name="eposta" type="email" required placeholder="ime@primer.rs">
-      <p class="sitno">Ne prikazuje se javno. Koristimo je za potvrdu i obaveštenja o prijavi.</p>
-
-      <p class="dijalog-status" id="radar-status" role="status"></p>
-
-      <div class="dijalog-dugmad">
-        <button class="dugme dugme--akcenat" type="submit">Pošalji prijavu</button>
-        <a class="dugme dugme--obrub" href="#radar-lista-sekcija">Nazad na prijave</a>
+  <!-- Najava radara (od 27. 11. 2026, korisnik): ceo radar - obrazac, filteri i spisak - je samo na
+       radar.html; ovde su mapa za gledanje, najpodržanije prijave i dugme za prijavu (js/radar.js,
+       data-radar="kompakt"). -->
+  <div class="radar-telo radar-najava">
+    <div class="mapa mapa--najava" id="mapa-radar" data-radar="kompakt"
+         aria-label="Mapa prijava komunalnih problema na Limanu 2"></div>
+    <div class="radar-lista">
+      <div class="zaglavlje-red">
+        <p class="natpis natpis--siv">NAJPODRŽANIJE PRIJAVE</p>
+        <a class="veza-jaka" href="radar.html">Sve prijave →</a>
       </div>
-    </form>
-  </div>
-</section>
-
-<section class="sekcija sekcija--tesna">
-  <div class="filteri" role="group" aria-label="Filteri prijava">
-    <div class="filter">
-      <label for="filter-vrsta">Vrsta problema</label>
-      <select id="filter-vrsta">
-        <option value="">Sve vrste</option>
-      </select>
+      <div class="radar-lista-prijave" id="radar-lista"></div>
+      <p class="radar-broj" id="radar-broj"></p>
+      <a class="dugme dugme--akcenat" href="radar.html#prijavi">Prijavi problem</a>
     </div>
-    <div class="filter">
-      <label for="filter-status">Status</label>
-      <select id="filter-status">
-        <option value="">Svi statusi</option>
-      </select>
-    </div>
-    <label class="filter filter--potvrda">
-      <input id="filter-predugo" type="checkbox">
-      <span>Samo one koje čekaju predugo (preko 30 dana)</span>
-    </label>
-    <p class="filter-brojac" id="radar-brojac" role="status"></p>
   </div>
-</section>
-<section class="sekcija sekcija--tesna" id="radar-lista-sekcija">
-  <h2 class="naslov-2">Prijave</h2>
-  <div class="radar-tabela-kontejner" id="radar-lista" tabindex="0" role="region" aria-label="Spisak prijava; pomeri vodoravno za ostale kolone"></div>
+  <p class="sitno">Mapa: &copy; OpenStreetMap saradnici (ODbL); granica mesne zajednice je iz OpenStreetMap-a.</p>
 </section>
 
 <section class="sekcija sekcija--tesna" id="aktuelno">

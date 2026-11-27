@@ -24,6 +24,11 @@
 // upozorenje. Bez novog unosa posao nije gotov.
 
 window.VERZIJE = [
+  { datum: "2026-11-27", velika: false, nove: [], dorade: [
+    "Na naslovnoj je sada samo najava Komšijskog radara - mapa prijava, najpodržanije prijave i dugme \"Prijavi problem\"; obrazac i spisak svih prijava su na strani radara, na jednom mestu.",
+    "Dugme \"Prijavi problem\" na vrhu naslovne vodi pravo na obrazac na strani radara.",
+    "Ispravljena gramatika u radaru: \"3 prijave\", \"3 komšije podržavaju\" i \"danas\" umesto \"pre 0 dana\".",
+  ] },
   { datum: "2026-11-27", velika: false, nove: [
     "Komšijski radar: moderator Zbora prosleđuje proverenu prijavu nadležnoj ustanovi (JKP, gradske uprave) jednim klikom u aplikaciji - poruka ide sa fotografijom, kopija ide Zboru, a prijava dobija status \"Prosleđeno nadležnima\" sa imenom ustanove.",
     "U obrascu za prijavu je novo polje \"Ime i prezime\" (nije obavezno): ne prikazuje se javno i koristi se samo kad Zbor prosledi prijavu ustanovi.",

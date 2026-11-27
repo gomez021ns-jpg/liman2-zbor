@@ -90,6 +90,23 @@
 
   // 1 dan, 2 dana, 5 dana, 21 dan, 22 dana, 31 dan - isto pravilo kao
   // kolikoFotografija() i kolikoObjava() u app.js (mod 10 uz izuzetak za 11)
+  // Srpska množina uz broj: 1 (ali ne 11) -> jedan, 2-4 (ali ne 12-14) -> dva, ostalo -> pet.
+  // npr. oblik(3, "prijava", "prijave", "prijava") = "prijave"
+  function oblik(broj, jedan, dva, pet) {
+    var zadnje = broj % 10, zadnjeDve = broj % 100;
+    if (zadnje === 1 && zadnjeDve !== 11) { return jedan; }
+    if (zadnje >= 2 && zadnje <= 4 && (zadnjeDve < 12 || zadnjeDve > 14)) { return dva; }
+    return pet;
+  }
+  // "3 komšije podržavaju", "5 komšija podržava"
+  function podrskaTekst(broj) {
+    return broj + " " + oblik(broj, "komšija podržava", "komšije podržavaju", "komšija podržava");
+  }
+  // "danas" umesto "pre 0 dana"
+  function preDana(broj) {
+    return broj <= 0 ? "danas" : "pre " + dodajDane(broj);
+  }
+
   function dodajDane(broj) {
     var zadnje = broj % 10, zadnjeDve = broj % 100;
     if (zadnje === 1 && zadnjeDve !== 11) { return broj + " dan"; }
@@ -195,7 +212,7 @@
     var dana = danaOd(prijava.datum);
     var meta = (VRSTE[prijava.vrsta] || "Prijava") + " · " + (prijava.adresa || 'Lokacija na mapi') + " · prijavljeno " + formatDatum(prijava.datum);
     var podrske = prijava.podrske
-      ? prijava.podrske + " komšija podržava"
+      ? podrskaTekst(prijava.podrske)
       : "još bez podrške";
     return '' +
       '<article class="prijava' + (predugo(prijava) ? " prijava--predugo" : "") + '">' +
@@ -281,6 +298,9 @@
     bezbedno: bezbedno,
     skrati: skrati,
     dodajDane: dodajDane,
+    oblik: oblik,
+    podrskaTekst: podrskaTekst,
+    preDana: preDana,
     napraviMapu: napraviMapu,
     ikona: ikona,
     markerZa: markerZa,

@@ -157,8 +157,8 @@
           return '<a class="prijava" href="radar.html#p-' + R.bezbedno(prijava.id) + '">' +
             '<span class="znacka" style="--boja:' + status.boja + '">' + R.bezbedno(status.naziv) + '</span>' +
             '<h3>' + R.bezbedno(R.skrati(prijava.opis, 70)) + '</h3>' +
-            '<p class="prijava-meta">' + (R.prikaziPodrsku(prijava) ? (prijava.podrske || 0) + ' komšija podržava · ' : '') +
-              (R.predugo(prijava) ? '<b>čeka predugo</b>' : 'pre ' + R.dodajDane(R.danaOd(prijava.datum))) +
+            '<p class="prijava-meta">' + (R.prikaziPodrsku(prijava) ? R.podrskaTekst(prijava.podrske || 0) + ' · ' : '') +
+              (R.predugo(prijava) ? '<b>čeka predugo</b>' : R.preDana(R.danaOd(prijava.datum))) +
             '</p></a>';
         }).join("");
       }
@@ -168,7 +168,8 @@
       var cekaju = SVE.filter(R.predugo).length;
       if (SVE.length) {
         broj.hidden = false;
-        broj.textContent = SVE.length + " prijava" + (cekaju ? " · " + cekaju + " čeka predugo" : "");
+        broj.textContent = SVE.length + " " + R.oblik(SVE.length, "prijava", "prijave", "prijava") +
+          (cekaju ? " · " + cekaju + " " + R.oblik(cekaju, "čeka", "čekaju", "čeka") + " predugo" : "");
       } else {
         // prazno stanje iznad već piše da nema prijava - ovaj red se sklanja da se ne ponavlja
         broj.textContent = "";
@@ -241,7 +242,7 @@
           : praznoHtml('', 'Prijave trenutno ne mogu da se učitaju', 'Radar nije povezan sa serverom. Pokušaj ponovo malo kasnije.');
       } else { R.nacrtajListu(lista, prikazi); }
       if (brojac) {
-        brojac.textContent = prikazi.length + " od " + SVE.length + " prijava";
+        brojac.textContent = prikazi.length + " od " + SVE.length + " " + R.oblik(SVE.length, "prijave", "prijave", "prijava");
       }
 
       if (listaPredugo) {
@@ -297,9 +298,9 @@
         fotografija +
         '<h3 class="detalj-podnaslov">Tok prijave</h3>' +
         '<ol class="detalj-istorija">' + istorija + '</ol>' +
-        (R.prikaziPodrsku(prijava) && !POVEZAN ? '<p class="detalj-podrske">' + (prijava.podrske || 0) + ' komšija podržava</p>' +
+        (R.prikaziPodrsku(prijava) && !POVEZAN ? '<p class="detalj-podrske">' + R.podrskaTekst(prijava.podrske || 0) + '</p>' +
           '<p class="detalj-napomena">' + R.bezbedno(NEDOSTUPAN) + '</p>' : '') +
-        (R.prikaziPodrsku(prijava) && POVEZAN ? '<p class="detalj-podrske">' + (prijava.podrske || 0) + ' komšija podržava</p>' +
+        (R.prikaziPodrsku(prijava) && POVEZAN ? '<p class="detalj-podrske">' + R.podrskaTekst(prijava.podrske || 0) + '</p>' +
           '<button class="dugme dugme--akcenat" type="button" id="podrzi-dugme">Podrži prijavu</button>' +
           '<form id="podrzi-forma" hidden><label for="podrzi-email">Tvoja e-pošta</label><input id="podrzi-email" type="email" autocomplete="email" maxlength="254" required placeholder="ime@primer.rs"><p class="detalj-napomena">Poslaćemo ti link za potvrdu podrške. Adresa nije javna.</p><button class="dugme dugme--akcenat" type="submit">Pošalji link za potvrdu</button><p id="podrzi-status" role="status"></p></form>' : '') +
         '<p class="detalj-status" role="status"></p>';
