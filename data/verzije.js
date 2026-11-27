@@ -24,6 +24,9 @@
 // upozorenje. Bez novog unosa posao nije gotov.
 
 window.VERZIJE = [
+  { datum: "2026-11-27", velika: false, nove: [], dorade: [
+    "Ploče sa telefonima su složene u četiri kolone: \"Hitne službe\" i \"Prevoz i zdravlje\" stoje jedna ispod druge, pa \"Škole i vrtići\" više ne stoje same u drugom redu.",
+  ] },
   { datum: "2026-11-27", velika: false, nove: [
     "U \"Važnim telefonima i adresama\" je nova grupa \"Škole i vrtići\": OŠ \"Jovan Popović\" (velika i mala škola, telefoni i e-pošta), vrtić \"Kalimero\" i uprava PU \"Radosno detinjstvo\" za upis u vrtiće.",
   ], dorade: [

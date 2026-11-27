@@ -18,9 +18,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=340720ef">
-<link rel="stylesheet" href="css/styles.css?v=154ada03">
+<link rel="stylesheet" href="css/styles.css?v=cb816b31">
 <script src="podesavanja.js?v=3276da44" defer></script>
-<script src="data/verzije.js?v=b0b9583a" defer></script>
+<script src="data/verzije.js?v=745bb629" defer></script>
 <script src="js/verzije.js?v=f16f2515" defer></script>
 <script src="vendor/leaflet/leaflet.js?v=5a640ff8" defer></script>
 <script src="data/granica.js?v=f2be40c7" defer></script>
@@ -64,15 +64,33 @@
     nadležnoj ustanovi, sa kopijom Zboru.</p>
 
   <div class="telefoni">
-    <article class="telefoni-grupa telefoni-grupa--hitno">
-      <h3>Hitne službe</h3>
-      <ul class="telefoni-lista">
-        <li><span class="telefon-naziv">Policija</span><a class="telefon-broj" href="tel:192">192</a></li>
-        <li><span class="telefon-naziv">Vatrogasci</span><a class="telefon-broj" href="tel:193">193</a></li>
-        <li><span class="telefon-naziv">Hitna pomoć</span><a class="telefon-broj" href="tel:194">194</a></li>
-      </ul>
-      <p>Pozivaj sa bilo kog telefona, bez pozivnog broja grada.</p>
-    </article>
+    <div class="telefoni-stub">
+      <article class="telefoni-grupa telefoni-grupa--hitno">
+        <h3>Hitne službe</h3>
+        <ul class="telefoni-lista">
+          <li><span class="telefon-naziv">Policija</span><a class="telefon-broj" href="tel:192">192</a></li>
+          <li><span class="telefon-naziv">Vatrogasci</span><a class="telefon-broj" href="tel:193">193</a></li>
+          <li><span class="telefon-naziv">Hitna pomoć</span><a class="telefon-broj" href="tel:194">194</a></li>
+        </ul>
+        <p>Pozivaj sa bilo kog telefona, bez pozivnog broja grada.</p>
+      </article>
+      <article class="telefoni-grupa">
+        <h3>Prevoz i zdravlje</h3>
+        <ul class="telefoni-lista">
+          <li><span class="telefon-naziv">JGSP - red vožnje</span>
+            <a class="telefon-broj" href="tel:+38121527399">021/527-399</a></li>
+          <li><span class="telefon-naziv">JGSP - dispečer</span>
+            <a class="telefon-broj" href="tel:+381214896687">021/48-96-687</a></li>
+          <li><span class="telefon-naziv">JGSP - reklamacije</span>
+            <a class="telefon-broj" href="tel:0800211210">0800/211-210</a>
+            <a class="telefon-mail" href="mailto:reklamacije@gspns.rs">reklamacije@gspns.rs</a></li>
+          <li><span class="telefon-naziv">Dom zdravlja "Novi Sad"</span>
+            <a class="telefon-broj" href="tel:+381214879000">021/4879-000</a></li>
+          <li><span class="telefon-naziv">Klinički centar Vojvodine - centrala</span>
+            <a class="telefon-broj" href="tel:+381214843484">021/48-434-84</a></li>
+        </ul>
+      </article>
+    </div>
 
     <article class="telefoni-grupa">
       <h3>Komunalne službe</h3>
@@ -122,23 +140,6 @@
         <li><span class="telefon-naziv">Zaštitnik građana</span>
           <a class="telefon-broj" href="tel:+38121420211">021/420-211</a>
           <a class="telefon-mail" href="mailto:lokalni.ombudsman@novisad.rs">lokalni.ombudsman@novisad.rs</a></li>
-      </ul>
-    </article>
-
-    <article class="telefoni-grupa">
-      <h3>Prevoz i zdravlje</h3>
-      <ul class="telefoni-lista">
-        <li><span class="telefon-naziv">JGSP - red vožnje</span>
-          <a class="telefon-broj" href="tel:+38121527399">021/527-399</a></li>
-        <li><span class="telefon-naziv">JGSP - dispečer</span>
-          <a class="telefon-broj" href="tel:+381214896687">021/48-96-687</a></li>
-        <li><span class="telefon-naziv">JGSP - reklamacije</span>
-          <a class="telefon-broj" href="tel:0800211210">0800/211-210</a>
-          <a class="telefon-mail" href="mailto:reklamacije@gspns.rs">reklamacije@gspns.rs</a></li>
-        <li><span class="telefon-naziv">Dom zdravlja "Novi Sad"</span>
-          <a class="telefon-broj" href="tel:+381214879000">021/4879-000</a></li>
-        <li><span class="telefon-naziv">Klinički centar Vojvodine - centrala</span>
-          <a class="telefon-broj" href="tel:+381214843484">021/48-434-84</a></li>
       </ul>
     </article>
 

@@ -1265,11 +1265,21 @@ a.kartica:hover { border-color: var(--akcent); transform: translateY(-2px); colo
 .kartica-veza-tekst { font-weight: 600; font-size: 15px; color: var(--akcent); }
 
 /* Važni telefoni: bele ploče na crvenoj podlozi, broj je link (tel:) da se zove jednim dodirom */
+/* Četiri kolone (Hitne službe i Prevoz i zdravlje su jedna ispod druge u .telefoni-stub), pa dve, pa jedna -
+   nikad 3, da nijedna ploča ne ostane sama u drugom redu (korisnik, 27. 11. 2026) */
 .telefoni {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  grid-template-columns: 1fr;
   gap: 16px;
 }
+@media (min-width: 640px) { .telefoni { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1120px) { .telefoni { grid-template-columns: repeat(4, 1fr); } }
+.telefoni-stub {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.telefoni-stub > :last-child { flex: 1; }
 .telefoni-grupa {
   background: var(--povrsina);
   color: var(--ink);
