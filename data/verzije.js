@@ -24,6 +24,11 @@
 // upozorenje. Bez novog unosa posao nije gotov.
 
 window.VERZIJE = [
+  { datum: "2026-11-27", velika: false, nove: [
+    "U \"Važnim telefonima i adresama\" je nova grupa \"Škole i vrtići\": OŠ \"Jovan Popović\" (velika i mala škola, telefoni i e-pošta), vrtić \"Kalimero\" i uprava PU \"Radosno detinjstvo\" za upis u vrtiće.",
+  ], dorade: [
+    "Na strani sa kontaktima ispravljena je rečenica o radaru: prijavu nadležnoj ustanovi prosleđuje Zbor.",
+  ] },
   { datum: "2026-11-27", velika: false, nove: [], dorade: [
     "Na strani \"O sajtu\" greške, predlozi i utisci o sajtu idu razvojnom timu (undergrandradio@gmail.com), a ne Zboru.",
   ] },
