@@ -1334,6 +1334,8 @@ a.kartica:hover { border-color: var(--akcent); transform: translateY(-2px); colo
   overflow-wrap: anywhere;
 }
 .telefon-mail:hover { text-decoration: underline; }
+/* radno vreme uz samu stavku (npr. sekretarijat škole) */
+.telefon-vreme { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
 .telefoni-napomena { margin: 0; font-size: 13px; color: var(--na-crvenoj-blaza); }
 .telefoni-napomena a:not(.dugme) { color: var(--na-crvenoj); }
 .telefoni-napomena a:not(.dugme):hover { color: var(--na-crvenoj-blaza); }
