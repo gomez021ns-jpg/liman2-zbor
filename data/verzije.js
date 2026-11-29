@@ -25,6 +25,11 @@
 
 window.VERZIJE = [
   { datum: "2026-11-29", velika: false, nove: [
+    "Uz termin sledećeg zbora može da se upiše i dnevni red - moderator ga unosi u aplikaciji, a sajt ga prikazuje u kartici \"Sledeći zbor\" i u kalendaru.",
+  ], dorade: [
+    "Aplikacija za moderatora: mapa prijava odmah prikazuje podlogu (ranije je bila siva dok se ne pomeri), birač datuma i vremena je na srpskom, a u spisku prijava se vide vrsta, ulica i koliko je prijava stara.",
+  ] },
+  { datum: "2026-11-29", velika: false, nove: [
     "Na naslovnoj je nova pločica \"Liman 2 danas\": kvalitet vazduha sa stanice \"Novi Sad Liman\" (SEPA) i vodostaj Dunava kod Novog Sada sa prognozom (RHMZ), osvežava se svakog sata.",
     "Nova strana \"Vazduh i Dunav\" objašnjava odakle su podaci, kako se čitaju ocene vazduha i šta znače granice odbrane od poplava.",
   ], dorade: [] },

@@ -377,7 +377,8 @@
       }).then(function(termin) {
         if (broj !== terminSekvenca) return;
         P.sledeciZbor = (termin && termin.datum && termin.vreme)
-          ? {datum:termin.datum, vreme:termin.vreme, mesto:termin.mesto || '', dnevniRed:[]}
+          ? {datum:termin.datum, vreme:termin.vreme, mesto:termin.mesto || '',
+             dnevniRed: Array.isArray(termin.dnevniRed) ? termin.dnevniRed : []}
           : terminIzPodesavanja;           // servis kaže "nema termina" (null) - nije zakazan
         prikaziSledeciZbor(); osveziKalendar();
       }).catch(function() { /* Pri nedostupnom serveru ostaje postojeći prikaz. */ });
