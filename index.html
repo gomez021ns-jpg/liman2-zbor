@@ -18,15 +18,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=340720ef">
-<link rel="stylesheet" href="css/styles.css?v=5e8a9530">
+<link rel="stylesheet" href="css/styles.css?v=ba5c6fb5">
 <script src="podesavanja.js?v=3276da44" defer></script>
-<script src="data/verzije.js?v=c6d84b29" defer></script>
+<script src="data/verzije.js?v=275788a5" defer></script>
 <script src="js/verzije.js?v=f16f2515" defer></script>
 <script src="vendor/leaflet/leaflet.js?v=5a640ff8" defer></script>
 <script src="data/granica.js?v=f2be40c7" defer></script>
 <script src="data/prijave.js?v=44daf9f6" defer></script>
 <script src="data/ustanove.js?v=d6f4c539" defer></script>
 <script src="data/vesti.js?v=9f38f52c" defer></script>
+<script src="data/okolina.js?v=12ef33c7" defer></script>
+<script src="js/okolina.js?v=e58d984a" defer></script>
 <script src="js/radar-osnova.js?v=81d9e6a8" defer></script>
 <script src="js/radar.js?v=9fb1ee18" defer></script>
 <script src="js/app.js?v=737b6487" defer></script>
@@ -113,6 +115,26 @@
     </div>
   </div>
   <p class="sitno">Mapa: &copy; OpenStreetMap saradnici (ODbL); granica mesne zajednice je iz OpenStreetMap-a.</p>
+</section>
+
+<!-- Liman 2 danas (od 29. 11. 2026): vazduh sa SEPA stanice "Novi Sad Liman" i Dunav sa RHMZ vodomera.
+     Podaci su u data/okolina.js (svaki sat ih osvežava GitHub zadatak), pločice crta js/okolina.js. -->
+<section class="sekcija sekcija--tesna" id="okolina">
+  <p class="natpis">LIMAN 2 DANAS</p>
+  <div class="zaglavlje-red">
+    <h2 class="naslov-2">Vazduh i Dunav</h2>
+    <a class="veza-jaka" href="vazduh-i-dunav.html">Šta znače ovi brojevi →</a>
+  </div>
+  <div class="okolina">
+    <article class="okolina-ploca" data-okolina-vazduh>
+      <div class="okolina-glava"><h3>Vazduh</h3></div>
+      <p class="okolina-nema">Merenja se prikazuju kad se strana učita.</p>
+    </article>
+    <article class="okolina-ploca" data-okolina-dunav>
+      <div class="okolina-glava"><h3>Dunav</h3></div>
+      <p class="okolina-nema">Merenja se prikazuju kad se strana učita.</p>
+    </article>
+  </div>
 </section>
 
 <section class="sekcija sekcija--tesna" id="aktuelno">

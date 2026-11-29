@@ -1,0 +1,26 @@
+# Vazduh (SEPA) i Dunav (RHMZ) za pločicu "Liman 2 danas" - svaki sat.
+# Pravi ga Zbor/alati/objavi_zbor.py; izvor skripte je Zbor/alati/okolina.py.
+name: Vazduh i Dunav
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: okolina
+  cancel-in-progress: false
+jobs:
+  osvezi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preuzmi merenja
+        run: python3 .github/okolina.py .
+      - name: Sačuvaj ako ima novih
+        run: |
+          git add data/okolina.js
+          if git diff --cached --quiet; then echo "Nema novih merenja."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Vazduh i Dunav $(date -u +%H:%M) UTC"
+          git push

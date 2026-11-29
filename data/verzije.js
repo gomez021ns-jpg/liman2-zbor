@@ -24,6 +24,10 @@
 // upozorenje. Bez novog unosa posao nije gotov.
 
 window.VERZIJE = [
+  { datum: "2026-11-29", velika: false, nove: [
+    "Na naslovnoj je nova pločica \"Liman 2 danas\": kvalitet vazduha sa stanice \"Novi Sad Liman\" (SEPA) i vodostaj Dunava kod Novog Sada sa prognozom (RHMZ), osvežava se svakog sata.",
+    "Nova strana \"Vazduh i Dunav\" objašnjava odakle su podaci, kako se čitaju ocene vazduha i šta znače granice odbrane od poplava.",
+  ], dorade: [] },
   { datum: "2026-11-27", velika: false, nove: [], dorade: [
     "Ploče sa telefonima su složene u četiri kolone: \"Hitne službe\" i \"Prevoz i zdravlje\" stoje jedna ispod druge, pa \"Škole i vrtići\" više ne stoje same u drugom redu.",
     "Radno vreme sekretarijata škole stoji odmah ispod OŠ \"Jovan Popović\", a ne na dnu ploče.",
