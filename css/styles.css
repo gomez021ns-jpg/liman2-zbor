@@ -1173,6 +1173,7 @@ a.prijava:hover { border-color: var(--akcent); transform: translateY(-2px); colo
 }
 .obavestenje-podaci summary {
   cursor: pointer;
+  padding: 6px 0;   /* dovoljno visok cilj za prst */
   font-weight: 600;
   color: var(--ink);
 }
@@ -2626,6 +2627,9 @@ a.kraj-slika-okvir:focus-visible { outline: 3px solid var(--akcent); outline-off
 /* ===== O sajtu (od 27. 11. 2026): o-sajtu.html - poenta sajta, kako radi radar, planovi i troškovi ===== */
 .hero-o-sajtu { margin: 14px 0 0; font-size: 14px; }
 .hero-o-sajtu a { text-decoration: underline; text-underline-offset: 3px; }
+/* hero je taman i ima pointer-events: none (zbog mozaika), pa link mora da dobije svoju boju i klik (5. 12. 2026) */
+.hero .hero-o-sajtu a { color: #fff; pointer-events: auto; display: inline-block; padding: 4px 0; }
+.hero .hero-o-sajtu a:hover { color: #e9a8a1; }
 .o-sajtu h2 { scroll-margin-top: 90px; }
 .o-sajtu ol li,
 .o-sajtu ul li { line-height: 1.55; }
@@ -2688,3 +2692,62 @@ a.kraj-slika-okvir:focus-visible { outline: 3px solid var(--akcent); outline-off
   .okolina-tabela td:first-child { white-space: normal; }
   .okolina-tabela .okolina-znacka { white-space: normal; font-size: 11.5px; padding: 2px 8px; }
 }
+
+/* ===== Odluke Zbora (od 5. 12. 2026): zapisnici/odluke.html - sve izglasane odluke, sa statusom ===== */
+.odluke-legenda {
+  border: 1px solid var(--linija);
+  border-radius: var(--radijus-mali);
+  background: #fbfbfa;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+.odluke-legenda ul { list-style: none; padding: 0; gap: 6px; }
+.odluke-legenda li { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.odluke-zbor { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; scroll-margin-top: 90px; }
+.odluke-zbor h2 { scroll-margin-top: 90px; }
+.zapisnik .odluke-spisak { list-style: none; padding: 0; gap: 12px; }
+.odluka {
+  border: 1px solid var(--linija);
+  border-left: 4px solid var(--akcent);
+  border-radius: var(--radijus-mali);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.odluka-naslov { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; line-height: 1.35; }
+.odluka-citat {
+  margin: 0;
+  padding: 0 0 0 12px;
+  border-left: 2px solid var(--linija);
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.odluka-tekst { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.odluka-glasanje,
+.odluka-napomena { font-size: 14px; color: var(--prigusen); }
+.odluke-zapisnik { font-size: 14px; font-weight: 600; }
+.odluka-status {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.odluka-status--usvojeno { background: #eef0ec; color: #3f4b44; border-color: #d9ddd6; }
+.odluka-status--ceka { background: #fdf0d5; color: #7a4b00; border-color: #f0d9a8; }
+.odluka-status--u-toku { background: #e3edf9; color: #1f4f8a; border-color: #c4d7ef; }
+.odluka-status--uradjeno { background: #dff1e7; color: #1f5f3d; border-color: #bfe0cc; }
+@media (max-width: 520px) {
+  .odluka { padding: 12px 12px; }
+  .odluka-citat { padding-left: 10px; font-size: 14.5px; }
+}
+.odluke-sve { margin: 16px 0 0; font-size: 14px; font-weight: 600; }
+.odluke-sve a { color: var(--link); text-underline-offset: 3px; }
+.odluke-sve a:hover { color: var(--link-hover); }

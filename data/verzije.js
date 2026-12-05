@@ -24,6 +24,12 @@
 // upozorenje. Bez novog unosa posao nije gotov.
 
 window.VERZIJE = [
+  { datum: "2026-12-05", velika: false, nove: [
+    "Nova strana \"Odluke Zbora\": sve odluke sa svih osam zborova na jednom mestu, sa tekstom iz zapisnika, glasanjem i statusom (usvojeno, čeka odgovor, u toku, urađeno). Do nje se stiže iz spiska zapisnika i sa strane \"Zbor građana\".",
+  ], dorade: [
+    "Na naslovnoj se ponovo vidi i radi link \"Ovo je probna verzija sajta\" ispod dugmadi - bio je taman na tamnoj fotografiji i nije mogao da se klikne.",
+    "Sajt je proveren na telefonu: nijedna strana ne beži u širinu, a dugme \"Kako koristimo tvoje podatke\" u radaru se lakše pogađa prstom.",
+  ] },
   { datum: "2026-12-05", velika: false, nove: [], dorade: [
     "Komšijski radar: kvadratić \"Samo one koje čekaju predugo\" stoji u istoj liniji sa poljima \"Vrsta problema\" i \"Status\".",
   ] },
