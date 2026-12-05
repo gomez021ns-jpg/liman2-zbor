@@ -1046,6 +1046,7 @@ a.prijava:hover { border-color: var(--akcent); transform: translateY(-2px); colo
 .legenda--velika { font-size: 15px; gap: 10px 22px; }
 
 .filteri {
+  --filter-visina: 44px;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -1061,13 +1062,14 @@ a.prijava:hover { border-color: var(--akcent); transform: translateY(-2px); colo
   font-family: inherit;
   font-size: 15px;
   color: var(--ink);
-  padding: 10px 12px;
+  height: var(--filter-visina);   /* ista visina kao red sa kvadratićem, da stoje u istoj liniji */
+  padding: 0 12px;
   min-width: 190px;
   border: 1px solid var(--linija);
   border-radius: var(--radijus-mali);
   background: #fbfbfa;
 }
-.filter--potvrda { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; }
+.filter--potvrda { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; min-height: var(--filter-visina); }
 .filter--potvrda input { width: 18px; height: 18px; accent-color: var(--akcent); }
 .filter-brojac { margin: 0 0 0 auto; font-size: 14px; color: var(--prigusen); }
 

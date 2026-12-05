@@ -24,6 +24,9 @@
 // upozorenje. Bez novog unosa posao nije gotov.
 
 window.VERZIJE = [
+  { datum: "2026-12-05", velika: false, nove: [], dorade: [
+    "Komšijski radar: kvadratić \"Samo one koje čekaju predugo\" stoji u istoj liniji sa poljima \"Vrsta problema\" i \"Status\".",
+  ] },
   { datum: "2026-12-05", velika: false, nove: [
     "Obrazac za prijavu problema ima deo \"Kako koristimo tvoje podatke\": ko vodi podatke, šta se čuva i zašto, ko šta vidi i kako da tražiš uvid, ispravku ili brisanje.",
   ], dorade: [] },
