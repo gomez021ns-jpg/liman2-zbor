@@ -24,6 +24,9 @@
 // upozorenje. Bez novog unosa posao nije gotov.
 
 window.VERZIJE = [
+  { datum: "2026-12-05", velika: false, nove: [
+    "Obrazac za prijavu problema ima deo \"Kako koristimo tvoje podatke\": ko vodi podatke, šta se čuva i zašto, ko šta vidi i kako da tražiš uvid, ispravku ili brisanje.",
+  ], dorade: [] },
   { datum: "2026-11-29", velika: false, nove: [
     "Uz termin sledećeg zbora može da se upiše i dnevni red - moderator ga unosi u aplikaciji, a sajt ga prikazuje u kartici \"Sledeći zbor\" i u kalendaru.",
   ], dorade: [

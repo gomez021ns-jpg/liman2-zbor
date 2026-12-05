@@ -1160,6 +1160,22 @@ a.prijava:hover { border-color: var(--akcent); transform: translateY(-2px); colo
 .sitno { margin: -2px 0 4px; font-size: 13px; color: var(--na-crvenoj-blaza); }
 .forma-radar .sitno,
 .forma-radar .odabir-koordinate { color: var(--prigusen); }
+/* obaveštenje o podacima u obrascu radara (5. 12. 2026) */
+.obavestenje-podaci {
+  border: 1px solid var(--linija);
+  border-radius: var(--radijus-mali);
+  background: #fbfbfa;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.obavestenje-podaci summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+}
+.obavestenje-podaci summary:focus-visible { outline: 2px solid var(--akcent); outline-offset: 2px; border-radius: 4px; }
+.obavestenje-podaci p { margin: 8px 0 0; line-height: 1.5; }
 .foto-pregled { display: block; width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px; }
 
 .skriveno {
