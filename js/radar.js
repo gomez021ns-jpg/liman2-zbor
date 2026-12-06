@@ -457,6 +457,9 @@
     var krugTacnosti = null;          // krug oko tačke kad je lokacija iz pregledača netačna
     var tacka = null;
     var ociscenaFotografija = null;
+    var adresaFotografije = null;
+    var izborFotografije = 0;
+    var obradaFotografije = false;
 
     function ustanovaPoId(id) {
       for (var i = 0; i < ustanove.length; i++) {
@@ -656,34 +659,69 @@
 
     // Fotografija: smanjuje se na najviše 1600 px i ponovo kodira u JPEG,
     // pa u novom fajlu nema EXIF podataka (lokacija, uređaj, vreme snimanja).
+    function ukloniFotografiju(isprazniPolje) {
+      izborFotografije++;
+      obradaFotografije = false;
+      ociscenaFotografija = null;
+      if (isprazniPolje && poljeFoto) { poljeFoto.value = ""; }
+      if (pregled) { pregled.removeAttribute("src"); pregled.hidden = true; }
+      if (preuzmi) { preuzmi.removeAttribute("href"); preuzmi.hidden = true; }
+      if (ocistiFoto) { ocistiFoto.hidden = true; }
+      if (adresaFotografije) {
+        URL.revokeObjectURL(adresaFotografije);
+        adresaFotografije = null;
+      }
+    }
+
+    if (ocistiFoto) {
+      ocistiFoto.addEventListener("click", function () {
+        ukloniFotografiju(true);
+        if (status) { status.textContent = "Fotografija je uklonjena."; }
+      });
+    }
     if (poljeFoto) {
       poljeFoto.addEventListener("change", function () {
+        ukloniFotografiju(false);
         var fajl = poljeFoto.files && poljeFoto.files[0];
         if (!fajl) { return; }
+
+        var izbor = izborFotografije;
+        obradaFotografije = true;
+        if (ocistiFoto) { ocistiFoto.hidden = false; }
+        if (status) { status.textContent = "Pripremamo fotografiju..."; }
+        function greskaFotografije() {
+          if (izbor !== izborFotografije) { return; }
+          ukloniFotografiju(true);
+          if (status) { status.textContent = "Fotografiju nije moguće pripremiti. Izaberi drugi fajl."; }
+        }
+
         var citac = new FileReader();
+        citac.onerror = greskaFotografije;
         citac.onload = function () {
+          if (izbor !== izborFotografije) { return; }
           var slika = new Image();
+          slika.onerror = greskaFotografije;
           slika.onload = function () {
-            var najveca = 1600;
-            var razmera = Math.min(1, najveca / Math.max(slika.width, slika.height));
+            if (izbor !== izborFotografije) { return; }
+            var razmera = Math.min(1, 1600 / Math.max(slika.width, slika.height));
             var platno = document.createElement("canvas");
-            platno.width = Math.round(slika.width * razmera);
-            platno.height = Math.round(slika.height * razmera);
-            platno.getContext("2d").drawImage(slika, 0, 0, platno.width, platno.height);
+            platno.width = Math.max(1, Math.round(slika.width * razmera));
+            platno.height = Math.max(1, Math.round(slika.height * razmera));
+            var kontekst = platno.getContext("2d");
+            if (!kontekst) { greskaFotografije(); return; }
+            kontekst.drawImage(slika, 0, 0, platno.width, platno.height);
             platno.toBlob(function (blob) {
-              if (!blob) {
-                if (status) { status.textContent = "Fotografiju nije moguće pripremiti."; }
-                return;
-              }
+              if (izbor !== izborFotografije) { return; }
+              if (!blob) { greskaFotografije(); return; }
+              obradaFotografije = false;
               ociscenaFotografija = blob;
-              var adresa = URL.createObjectURL(blob);
-              if (pregled) { pregled.src = adresa; pregled.hidden = false; }
+              adresaFotografije = URL.createObjectURL(blob);
+              if (pregled) { pregled.src = adresaFotografije; pregled.hidden = false; }
               if (preuzmi) {
-                preuzmi.href = adresa;
+                preuzmi.href = adresaFotografije;
                 preuzmi.download = "prijava-fotografija.jpg";
                 preuzmi.hidden = false;
               }
-              if (ocistiFoto) { ocistiFoto.hidden = false; }
               if (status) {
                 status.textContent = "Fotografija je smanjena i očišćena od podataka o lokaciji i uređaju.";
               }
@@ -698,12 +736,18 @@
     if (!forma) { return; }
 
     // bez servisa se prijava ne može poslati - dugme je isključeno dok se veza ne vrati
+    var slanjeUToku = false;
     var dugmeSlanje = forma.querySelector('button[type="submit"]');
     if (dugmeSlanje && !POVEZAN) { dugmeSlanje.disabled = true; }
 
     forma.addEventListener("submit", function (dogadjaj) {
       dogadjaj.preventDefault();
       if (!POVEZAN) { if (status) { status.textContent = NEDOSTUPAN; } return; }
+      if (slanjeUToku) { return; }
+      if (obradaFotografije) {
+        if (status) { status.textContent = "Sačekaj da se fotografija pripremi ili je ukloni."; }
+        return;
+      }
 
       var nedostaje = [];
       if (!tacka || !R.uGranici(tacka[0], tacka[1])) { nedostaje.push("tačka unutar označene granice na mapi"); }
@@ -726,7 +770,16 @@
       };
 
       var submit = forma.querySelector('button[type="submit"]');
+      slanjeUToku = true;
       if (submit) submit.disabled = true;
+      if (poljeFoto) poljeFoto.disabled = true;
+      if (ocistiFoto) ocistiFoto.disabled = true;
+      function zavrsiSlanje() {
+        slanjeUToku = false;
+        if (submit) submit.disabled = false;
+        if (poljeFoto) poljeFoto.disabled = false;
+        if (ocistiFoto) ocistiFoto.disabled = false;
+      }
       if (status) status.textContent = "Šaljemo prijavu…";
       function posalji(fotografija) {
         return fetch('/api/reports', {
@@ -742,20 +795,17 @@
           forma.reset(); tacka = null;
           if (marker && mapa) { mapa.removeLayer(marker); marker = null; }
           if (krugTacnosti && mapa) { mapa.removeLayer(krugTacnosti); krugTacnosti = null; }
-          ociscenaFotografija = null;
-          if (pregled) pregled.hidden = true;
-          if (preuzmi) preuzmi.hidden = true;
-          if (ocistiFoto) ocistiFoto.hidden = true;
+          ukloniFotografiju(true);
           ispisiTacku(); if (brojacOpisa) brojacOpisa.textContent = '0 / 500';
           if (status) status.textContent = result.message + ' Broj prijave: ' + result.id + '.';
         }).catch(function (e) { if (status) status.textContent = e instanceof TypeError ? VEZA_PUKLA : e.message + ' Pokušaj ponovo.'; })
-          .finally(function () { if (submit) submit.disabled = false; });
+          .finally(zavrsiSlanje);
       }
-      if (ociscenaFotografija) {
+      if (podaci.fotografija) {
         var reader = new FileReader();
         reader.onload = function () { gotovo(String(reader.result).split(',')[1]); };
-        reader.onerror = function () { if (status) status.textContent = 'Fotografiju nije moguće pročitati.'; if (submit) submit.disabled = false; };
-        reader.readAsDataURL(ociscenaFotografija);
+        reader.onerror = function () { if (status) status.textContent = 'Fotografiju nije moguće pročitati.'; zavrsiSlanje(); };
+        reader.readAsDataURL(podaci.fotografija);
       } else { gotovo(null); }
     });
   }

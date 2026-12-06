@@ -24,6 +24,10 @@
 // upozorenje. Bez novog unosa posao nije gotov.
 
 window.VERZIJE = [
+  { datum: "2026-12-06", velika: false, nove: [], dorade: [
+    "U Komšijskom radaru dugme \"Ukloni fotografiju\" sada uklanja prilog i pregled.",
+    "Kada zameniš fotografiju, prijavu možeš da pošalješ tek kad se nova pripremi, kako prethodna fotografija ne bi otišla uz prijavu.",
+  ] },
   { datum: "2026-12-05", velika: false, nove: [
     "Nova strana \"Odluke Zbora\": sve odluke sa svih osam zborova na jednom mestu, sa tekstom iz zapisnika, glasanjem i statusom (usvojeno, čeka odgovor, u toku, urađeno). Do nje se stiže iz spiska zapisnika i sa strane \"Zbor građana\".",
   ], dorade: [
