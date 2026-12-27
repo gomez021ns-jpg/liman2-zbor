@@ -4,39 +4,39 @@ window.OKOLINA = {
  "vazduh": {
   "stanica": "Novi Sad Liman",
   "datum": "2026-12-27",
-  "sat": "06:00",
+  "sat": "13:00",
   "vrednosti": {
-   "SO2": 7.6,
-   "PM10": 15.3,
-   "O3": 8.0,
-   "NO2": 24.1,
-   "PM2.5": 14.4
+   "SO2": 5.4,
+   "PM10": 31.0,
+   "O3": 13.4,
+   "NO2": 21.6,
+   "PM2.5": 28.7
   }
  },
  "dunav": {
-  "vreme": "2026-12-27T06:00:00+01:00",
-  "vodostaj": 147,
+  "vreme": "2026-12-27T14:00:00+01:00",
+  "vodostaj": 149,
   "prognoza": [
    {
-    "datum": "27.12.",
-    "cm": 139
-   },
-   {
     "datum": "28.12.",
-    "cm": 140
+    "cm": 139
    },
    {
     "datum": "29.12.",
-    "cm": 139
+    "cm": 150
    },
    {
     "datum": "30.12.",
-    "cm": 169
+    "cm": 180
+   },
+   {
+    "datum": "31.12.",
+    "cm": 230
    }
   ],
-  "prognozaOd": "26.12.",
+  "prognozaOd": "27.12.",
   "redovna": 450,
   "vanredna": 700
  },
- "preuzeto": "2026-12-27T06:35:09Z"
+ "preuzeto": "2026-12-27T13:59:08Z"
 };
